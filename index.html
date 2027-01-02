@@ -925,8 +925,8 @@ bind(brainS,$('#c-brain'),'top 90%','center 40%');
 const SCOL=['#e0709a','#9b7bff','#4c8dff','#f2b84b','#e5534b','#3fc6a8','#7f8cff','#f0a030','#ff8a65','#8d6bff','#e8a23a','#2fd0e8'];
 const svcPin=$('#svcPin'),svcInfo=$('#svcInfo');let svcAct=-2;
 const goSvc=i=>{const r=svcPin.getBoundingClientRect(),top=r.top+scrollY,span=svcPin.offsetHeight-innerHeight;scrollTo({top:top+(i+1)/13*span+2,behavior:R?'auto':'smooth'})};
-$('#svcgrid').innerHTML=SVC.map((x,i)=>`<article class="svc rv" id="svc-${i}" style="--ac:${SCOL[i]}" tabindex="0" data-i="${i}"><canvas width="320" height="200" aria-hidden="true"></canvas><div><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');
-$$('#svcgrid .svc').forEach((a,i)=>{const c=a.querySelector('canvas'),sc=svcArt(i,320,200);c.getContext('2d').drawImage(sc,0,0);sc._after=()=>c.getContext('2d').drawImage(sc,0,0);a.onclick=()=>goSvc(i)});
+$('#svcgrid').innerHTML=SVC.map((x,i)=>`<article class="svc rv" id="svc-${i}" style="--ac:${SCOL[i]}" tabindex="0" data-i="${i}"><canvas width="1280" height="800" aria-hidden="true"></canvas><div><h3>${x[0]}</h3><p>${x[1]}</p></div></article>`).join('');
+$$('#svcgrid .svc').forEach((a,i)=>{const c=a.querySelector('canvas'),sc=svcArt(i,1280,800);c.getContext('2d').drawImage(sc,0,0);sc._after=()=>c.getContext('2d').drawImage(sc,0,0);a.onclick=()=>goSvc(i)});
 const svcS=stage('c-svc',s=>{
  const sc=pscene(0x090b10,[14,34]),cam=new T.PerspectiveCamera(40,1,.1,80);floor(sc,0x101319,.22,.4,30);
  const room=new T.Mesh(new T.CylinderGeometry(13,13,12,48,1,true),mP(0x0c0f15,{roughness:.9,side:T.BackSide}));room.position.y=5.5;sc.add(room);
