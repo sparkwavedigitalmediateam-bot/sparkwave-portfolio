@@ -657,7 +657,7 @@ const SVC_IMG_CACHE={},SVC_IMG_USERS={};
 function svcImg(i){const p=SERVICE_IMAGES[i];if(!p||typeof Image==='undefined')return null;if(SVC_IMG_CACHE[i])return SVC_IMG_CACHE[i];const m=new Image();m.decoding='async';SVC_IMG_USERS[i]=[];
  m.onload=()=>SVC_IMG_USERS[i].forEach(o=>{svcPaint(o,m);if(o.cv._tex)o.cv._tex.needsUpdate=true;if(o.cv._after)o.cv._after()});m.src=p;return SVC_IMG_CACHE[i]=m}
 function svcPaint(o,m){const c=o.cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#0c0f14';c.fillRect(0,0,o.w,o.h);if(!(m&&m.complete&&m.naturalWidth))return;const s=Math.min(o.w/m.naturalWidth,o.h/m.naturalHeight),w=m.naturalWidth*s,h=m.naturalHeight*s;c.imageSmoothingQuality='high';c.drawImage(m,(o.w-w)/2,(o.h-h)/2,w,h)}
-function svcArt(i,w=MOB?640:960,h=MOB?400:600){const m=svcImg(i);if(!m)return art(i,w,h);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const o={cv,w,h};svcPaint(o,m);SVC_IMG_USERS[i].push(o);return cv}
+function svcArt(i,w=MOB?1280:960,h=MOB?800:600){const m=svcImg(i);if(!m)return art(i,w,h);const cv=document.createElement('canvas');cv.width=w;cv.height=h;const o={cv,w,h};svcPaint(o,m);SVC_IMG_USERS[i].push(o);return cv}
 
 ART.push(
 /* 3 Google advertising / search results */
