@@ -486,7 +486,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 const T=THREE;
 const renderer=new T.WebGLRenderer({antialias:true,alpha:true});
 renderer.setClearColor(0x000000,0);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
-const DPR=Math.min(devicePixelRatio||1,MOB?1:1.5);
+const DPR=Math.min(devicePixelRatio||1,1.5);
 const rendererP=new T.WebGLRenderer({antialias:!MOB,alpha:true});
 rendererP.setClearColor(0x000000,0);rendererP.outputEncoding=T.sRGBEncoding;rendererP.toneMapping=T.ACESFilmicToneMapping;rendererP.toneMappingExposure=1.05;rendererP.shadowMap.enabled=true;rendererP.shadowMap.type=T.PCFSoftShadowMap;
 const stages=[];
