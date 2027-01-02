@@ -1,0 +1,21 @@
+/* ---------- Section 10: ecosystem showroom (strategy, creativity, content, performance) ---------- */
+const labSpr=txt=>{const sp=new T.Sprite(new T.SpriteMaterial({map:sTex(label(txt,512,128,null,'rgba(0,0,0,0)','#f2eee6')),transparent:true,depthWrite:false}));sp.scale.set(2.2,.55,1);return sp};
+const whyS=stage('c-why',s=>{
+ const sc=pscene(0x0a0c11,[14,34]),cam=new T.PerspectiveCamera(38,1,.1,60);
+ const mc=document.createElement('canvas');mc.width=mc.height=1024;const mx=mc.getContext('2d');mx.fillStyle='#d8d4cc';mx.fillRect(0,0,1024,1024);for(let i=0;i<60;i++){mx.strokeStyle=`rgba(90,85,80,${Math.random()*.12})`;mx.lineWidth=.5+Math.random()*2;mx.beginPath();mx.moveTo(Math.random()*1024,0);mx.bezierCurveTo(Math.random()*1024,300,Math.random()*1024,700,Math.random()*1024,1024);mx.stroke()}[120,300,480].forEach(r=>{mx.strokeStyle='#b8924a';mx.lineWidth=5;mx.beginPath();mx.arc(512,512,r,0,6.29);mx.stroke()});
+ const fl=ms(new T.CircleGeometry(7,64),mP(0xffffff,{map:sTex(mc),roughness:.14,metalness:.1}));fl.rotation.x=-Math.PI/2;fl.castShadow=false;sc.add(fl);
+ const mar=mP(0xece8e0,{roughness:.2,metalness:.05});sc.add(ms(new T.CylinderGeometry(.6,.7,1.1,48),mar,0,.55,0),ms(new T.TorusGeometry(.62,.02,10,48).rotateX(Math.PI/2),brass(),0,1.1,0));
+ const sp=makeSpark();sp.scale.setScalar(.2);sp.position.y=1.9;sc.add(sp);
+ const pods=[[0x1e2f5a,0x7a8cff,'STRATEGY'],[0x5a2d4a,0xffa070,'CREATIVITY'],[0x1f5a5a,0x4fe0c8,'CONTENT'],[0x6b5320,0xffd36a,'PERFORMANCE']].map((d,i)=>{const a=Math.PI/4+i*Math.PI/2,g=new T.Group();g.position.set(Math.sin(a)*3.4,0,Math.cos(a)*3.4);g.rotation.y=a+Math.PI;
+  g.add(ms(new T.CylinderGeometry(.85,.95,.9,48),mPh(d[0],{roughness:.28,clearcoat:1}),0,.45,0),ms(new T.TorusGeometry(.86,.02,10,48).rotateX(Math.PI/2),brass(),0,.9,0));const l=plight(sc,d[1],1,g.position.x,2.6,g.position.z,6);const lb=labSpr(d[2]);lb.position.set(0,2.7,0);g.add(lb);sc.add(g);return g});
+ const top=.92;
+ {const g=pods[0],cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');for(let r=0;r<8;r++)for(let k=0;k<8;k++){x.fillStyle=(r+k)%2?'#1e2f5a':'#efe6d2';x.fillRect(k*32,r*32,32,32)}g.add(ms(rbox(1.2,1.2,.06,.01).rotateX(-Math.PI/2),mP(0xffffff,{map:sTex(cv),roughness:.3}),0,top+.03,0));
+  const pn=lathe([[0,0],[.2,0],[.22,.04],[.12,.16],[.09,.3],[.15,.33],[.15,.37],[.09,.4],[.12,.5],[.1,.55],[0,.6]],mPh(0xefe6d2,{roughness:.25,clearcoat:1}));pn.position.set(-.2,top+.06,.1);g.add(pn);const rk=lathe([[0,0],[.22,0],[.2,.1],[.13,.15],[.13,.45],[.2,.5],[.2,.62],[0,.62]],mPh(0x222a44,{roughness:.2,clearcoat:1,metalness:.5}));rk.position.set(.25,top+.06,-.2);g.add(rk)}
+ {const g=pods[1];const kn=ms(new T.TorusKnotGeometry(.3,.09,160,20),mP(0xb87333,{metalness:1,roughness:.2}),0,top+.55,0);g.add(kn);g.userData.kn=kn;[[0xe0709a,-.5,.1],[0x31c7b0,.45,.25],[0xf6c453,.05,-.5]].forEach(([c,x,z])=>g.add(ms(new T.SphereGeometry(.15,32,24),mPh(c,{roughness:.05,clearcoat:1,metalness:.1,envMapIntensity:2}),x,top+.15,z)))}
+ {const g=pods[2];[[0x1f7a7a,1.0],[0xf0e6d2,.9],[0xe0a23a,.8],[0x7a2f3a,.7]].forEach(([c,w],i)=>{const b=ms(rbox(w*.8,.14,.6,.02).rotateX(-Math.PI/2),mPh(c,{roughness:.5}),-.15,top+.07+i*.14,.05);b.rotation.y=i*.12-.1;g.add(b)});
+  g.add(ms(new T.CylinderGeometry(.02,.02,.6),steel(0x222,.3),.45,top+.3,-.1),ms(new T.CylinderGeometry(.1,.1,.2,24),steel(0x1a1a1e,.35),.45,top+.7,-.1),ms(new T.SphereGeometry(.1,24,16),steel(0x888,.45),.45,top+.8,-.1))}
+ {const g=pods[3];[[-.34,.3],[0,.5],[.34,.2]].forEach(([x,h])=>g.add(ms(new T.BoxGeometry(.32,h,.4),mar,x,top+h/2,0)));g.add(ms(new T.CylinderGeometry(.12,.1,.04,24),brass(),0,top+.52,0));const tr=lathe([[0,0],[.11,0],[.11,.04],[.04,.1],[.04,.25],[.2,.34],[.2,.42],[.16,.46],[0,.46]],brass());tr.position.y=top+.54;g.add(tr)}
+ spot(sc,0xfff0dc,2.4,0,9,2,0,.8,0,.7);plight(sc,0x6fa8ff,.6,-5,3,-4,14);plight(sc,0xffb070,.6,5,3,4,14);
+ return{scene:sc,camera:cam,update(t,p){sp.userData.tick(t,.6);sp.rotation.y=Math.sin(t*.7)*.5;sp.position.y=1.9+Math.sin(t*1.2)*.05;pods[1].userData.kn.rotation.y=t*.5;pods[1].userData.kn.rotation.x=t*.3;
+  const a=(R?.6:t*.07)+p*1.6,z=zm(s);cam.position.set(Math.sin(a)*8.6,3.6,Math.cos(a)*8.6*z);cam.lookAt(0,1.1,0);pods.forEach(g=>{g.children[g.children.length-1].material&&0})}}},true);
+bind(whyS,$('#c-why'),'top 85%','center 35%');
